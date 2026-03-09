@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Grade Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Grade Calculator</h2>
+
+    <form method="POST">
+        <input type="number" name="m1" placeholder="Subject 1 Marks" required>
+        <input type="number" name="m2" placeholder="Subject 2 Marks" required>
+        <input type="number" name="m3" placeholder="Subject 3 Marks" required>
+        <input type="number" name="m4" placeholder="Subject 4 Marks" required>
+        <input type="number" name="m5" placeholder="Subject 5 Marks" required>
+
+        <button type="submit">Calculate Grade</button>
+    </form>
+
+    {% if average %}
+        <div class="result">
+            <p>Average: {{ average }}</p>
+            <p>Grade: {{ grade }}</p>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
